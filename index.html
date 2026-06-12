@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, My Love! 💖</title>
+    <!-- Custom styling stylesheet link -->
+    <link rel="stylesheet" href="/style.css" />
+    <!-- Lucide icons cdn -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Romantic audio element playing soft ambient piano backing track -->
+    <audio id="bg-audio" loop>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+  </head>
+  <body>
+
+    <!-- 1. Full-screen Welcome Page Overlay -->
+    <div id="welcome-screen">
+      <div class="welcome-card" id="welcome-card">
+        <div class="welcome-polaroid">
+          <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=400" alt="We belong together" referrerpolicy="no-referrer" />
+        </div>
+        <h1 class="welcome-title script-font">For My Favorite Person...</h1>
+        <p class="welcome-subtitle">A special birthday surprise waiting just for you. Open with all my love inside.</p>
+        <button class="enter-button" id="enter-btn">
+          Open My Heart <span id="welcome-heart-icon">❤️</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Floating Background Music controller -->
+    <button class="floating-music-btn" id="music-toggle-btn" title="Toggle background music">
+      <span id="music-icon-badge" style="font-size: 1.4rem;">🔇</span>
+    </button>
+
+    <!-- 3. Navigation Header -->
+    <nav class="navbar" id="navbar">
+      <ul class="nav-links">
+        <li><a href="#hero">Letters</a></li>
+        <li><a href="#countdown-section">Countdown</a></li>
+        <li><a href="#timeline">Our Timeline</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#video-section">Message</a></li>
+        <li><a href="#interactive-zone">Interactive</a></li>
+      </ul>
+    </nav>
+
+    <!-- 4. Hero Section & Birthday Greeting -->
+    <section id="hero">
+      <div class="hero-content">
+        <div class="hero-avatar-frame">
+          <img class="hero-avatar" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=400" alt="Happy couple portrait" referrerpolicy="no-referrer" />
+        </div>
+        <p class="hero-intro">To my absolute favorite person,</p>
+        <h1 class="hero-heading">Happy Birthday, <br/>My Love! 💖</h1>
+        <p class="hero-message">
+          Today is the celebration of the most beautiful soul I have ever known. Thank you for filling every single day with sweet laughter, warmth, and pure magic. This virtual corner is dedicated to our love, our beautiful memories, and the sweet future that lies ahead.
+        </p>
+
+        <!-- Cute Foldable Letter Card -->
+        <div class="love-envelope-wrapper">
+          <div class="envelope-container" onclick="toggleLetterModal()" id="letter-envelope">
+            <div class="envelope-header">
+              <h3>💌 A Special Letter</h3>
+              <span style="font-size: 0.9rem; color: var(--primary);">Tap to slide open</span>
+            </div>
+            <div class="envelope-body">
+              <span class="seal-icon">💝</span>
+              <p class="envelope-hint">Click to read my birthday message to you...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden Sweet Letter Modal -->
+    <div class="modal-letter" id="letter-modal">
+      <div class="letter-content-box">
+        <button class="letter-close-btn" onclick="toggleLetterModal()" title="Close message">✕</button>
+        <h2 class="script-font" style="font-size: 3.5rem; color: var(--primary-dark); text-align: center; margin-bottom: 1rem;">My Dear,</h2>
+        
+        <p class="letter-text">
+          Happy Birthday! 🎈
+
+          From the very first day that we crossed paths, my world has been brighter, warmer, and infinitely more beautiful. You have a rare, sweet magic that transforms ordinary days into unforgettable adventures, and silent moments into cozy peace.
+
+          Thank you for all the shared laughter, the tight hugs, the quiet coffee mornings, and for being my safe harbor through everything. I treasure every single chapter of our love story and look forward to building countless more together.
+
+          On this special day, my only wish is for you to be as happy as you make me every single day. You deserve the absolute best of everything in this cosmos!
+
+          With every beat of my heart,
+        </p>
+        
+        <p class="letter-signature">Forever Yours,</p>
+      </div>
+    </div>
+
+    <!-- 5. Birthday Countdown Section -->
+    <section id="countdown-section">
+      <h2 class="section-title">Counting Down To Celebration</h2>
+      <p class="section-subtitle">Every single second counts when I get to spend them loving you.</p>
+      
+      <div class="countdown-grid">
+        <div class="countdown-card" id="cd-days-card">
+          <span class="countdown-number" id="cd-days">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-card" id="cd-hours-card">
+          <span class="countdown-number" id="cd-hours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-card" id="cd-minutes-card">
+          <span class="countdown-number" id="cd-minutes">00</span>
+          <span class="countdown-label">Mins</span>
+        </div>
+        <div class="countdown-card" id="cd-seconds-card">
+          <span class="countdown-number" id="cd-seconds">00</span>
+          <span class="countdown-label">Secs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Our Love Journey Timeline -->
+    <section id="timeline">
+      <h2 class="section-title">Our Romantic Journey</h2>
+      <p class="section-subtitle">A walk down memory lane of our beautiful milestones together.</p>
+
+      <div class="timeline-line-wrapper">
+        
+        <!-- Timeline Item 1 -->
+        <div class="timeline-item">
+          <div class="timeline-badge">👋</div>
+          <div class="timeline-card-wrapper">
+            <div class="timeline-card">
+              <span class="timeline-card-date">Chapter One</span>
+              <h3 class="timeline-card-title">The First Meeting</h3>
+              <p class="timeline-card-desc">The moment our worlds collided. A simple greeting, a warm smile, and an instant spark that set our beautiful story in motion.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="timeline-item">
+          <div class="timeline-badge">☕</div>
+          <div class="timeline-card-wrapper">
+            <div class="timeline-card">
+              <span class="timeline-card-date">Chapter Two</span>
+              <h3 class="timeline-card-title">Our First Date</h3>
+              <p class="timeline-card-desc">Hours slipped away like minutes. We drank far too much coffee, talked about everything from favorite stars to secret dreams, and knew this was special.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="timeline-item">
+          <div class="timeline-badge">✈️</div>
+          <div class="timeline-card-wrapper">
+            <div class="timeline-card">
+              <span class="timeline-card-date">Chapter Three</span>
+              <h3 class="timeline-card-title">Our First Road Trip</h3>
+              <p class="timeline-card-desc">Singing aloud to cheesiest songs with the windows rolled down, chasing sunsets across green hills, and realizing you are my ultimate home.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Item 4 -->
+        <div class="timeline-item">
+          <div class="timeline-badge">🌟</div>
+          <div class="timeline-card-wrapper">
+            <div class="timeline-card">
+              <span class="timeline-card-date">Chapter Four</span>
+              <h3 class="timeline-card-title">Today & Forever</h3>
+              <p class="timeline-card-desc">Standing on your birthday, stronger and sweeter than ever. Ready to conquer any peaks, hand-in-hand, under the stars, through all lifecycles.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. Memories Photo Gallery Section -->
+    <section id="gallery">
+      <h2 class="section-title">Gallery of Sweet Smiles</h2>
+      <p class="section-subtitle">Frozen moments of pure warmth and sweet laughs captured forever.</p>
+
+      <div class="polaroid-grid">
+        
+        <!-- Polaroid 1 -->
+        <div class="polaroid-item" id="gallery-pic-1">
+          <div class="polaroid-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=600" alt="Laughters in park" referrerpolicy="no-referrer" />
+          </div>
+          <p class="polaroid-caption">Golden Laughter ✨</p>
+        </div>
+
+        <!-- Polaroid 2 -->
+        <div class="polaroid-item" id="gallery-pic-2">
+          <div class="polaroid-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&q=80&w=600" alt="Warm embraces" referrerpolicy="no-referrer" />
+          </div>
+          <p class="polaroid-caption">Sweet Days 🌸</p>
+        </div>
+
+        <!-- Polaroid 3 -->
+        <div class="polaroid-item" id="gallery-pic-3">
+          <div class="polaroid-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1464746133101-a2c3f88e0dd9?auto=format&fit=crop&q=80&w=600" alt="Sweet coffee dates" referrerpolicy="no-referrer" />
+          </div>
+          <p class="polaroid-caption">Warm Coffee & You ☕</p>
+        </div>
+
+        <!-- Polaroid 4 -->
+        <div class="polaroid-item" id="gallery-pic-4">
+          <div class="polaroid-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1513271936127-dcd857a4103c?auto=format&fit=crop&q=80&w=600" alt="Holding hands by sea" referrerpolicy="no-referrer" />
+          </div>
+          <p class="polaroid-caption">In Safe Hands 🔒</p>
+        </div>
+
+        <!-- Polaroid 5 -->
+        <div class="polaroid-item" id="gallery-pic-5">
+          <div class="polaroid-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1481841588574-039215ffd97e?auto=format&fit=crop&q=80&w=600" alt="Chasing summer sunsets" referrerpolicy="no-referrer" />
+          </div>
+          <p class="polaroid-caption">Sunset Embraces 🌅</p>
+        </div>
+
+        <!-- Polaroid 6 -->
+        <div class="polaroid-item" id="gallery-pic-6">
+          <div class="polaroid-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=600" alt="Forever together" referrerpolicy="no-referrer" />
+          </div>
+          <p class="polaroid-caption">You & Me Always 💞</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Lightbox Modal for Photo Zooming -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightbox-close" title="Close picture">✕</button>
+      <div class="lightbox-content">
+        <img class="lightbox-img" id="lightbox-img" src="" alt="Zoomed Photo" />
+        <p class="lightbox-caption" id="lightbox-caption">Sweet Caption</p>
+      </div>
+    </div>
+
+    <!-- 8. Sweet Video Milestone Message Section -->
+    <section id="video-section">
+      <h2 class="section-title">A Sweet Video Tape for You</h2>
+      <p class="section-subtitle">Press play to unlock a beautiful, atmospheric audio-visual highlight.</p>
+
+      <div class="video-container" id="video-wrapper">
+        <!-- Interactive Play Placeholder -->
+        <div class="video-placeholder" id="video-placeholder">
+          <button class="video-play-btn" id="video-play-btn" title="Play birthday video">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          </button>
+          <h3>Press to Play Our Reel</h3>
+          <p>Tuned to sweet melodies and visual moments just for you.</p>
+        </div>
+        <!-- Target container for iframe placement -->
+        <div id="video-frame-container" style="width: 100%; height: 100%;"></div>
+      </div>
+    </section>
+
+    <!-- 9. Custom Love Corner Interactive Zone -->
+    <section id="interactive-zone">
+      <h2 class="section-title">Our Romantic Corner</h2>
+      <p class="section-subtitle">Interact with sweet elements created to celebrate us in real-time.</p>
+
+      <div class="interactive-grid">
+        
+        <!-- Calculator Card -->
+        <div class="interactive-card">
+          <h3 class="interactive-card-title">
+            <span style="font-size: 1.4rem;">📊</span> How much do you love me?
+          </h3>
+          <p style="color: var(--text-muted); margin-bottom: 2rem;">
+            Drag the heart meter to calibrate the exact intensity of your feelings! Reach 100% to unlock a hidden sweet surprise!
+          </p>
+          
+          <div class="slider-container">
+            <div class="slider-heart-display" id="slider-heart">❤️</div>
+            <input type="range" min="0" max="100" value="0" class="love-slider" id="love-slider" />
+            <p class="slider-status-text" id="slider-status">Select your love level... 💕</p>
+          </div>
+
+          <div class="hidden-reward" id="love-reward">
+            "Your love is my absolute treasure. You are my forever and my sweet home! Happy Birthday! ❤️🔒"
+          </div>
+        </div>
+
+        <!-- Wish Sender Card -->
+        <div class="interactive-card">
+          <h3 class="interactive-card-title">
+            <span style="font-size: 1.4rem;">🎈</span> Leave a Birthday Balloon
+          </h3>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+            Type down your sweet feelings. Submit your message to see your wish float into the clouds in real-time!
+          </p>
+
+          <form class="wish-form" id="wish-form">
+            <div class="wish-input-group">
+              <label class="wish-input-label" for="sender-name">Your Name / Title</label>
+              <input class="wish-input" type="text" id="sender-name" placeholder="E.g. Your Sweetheart..." required />
+            </div>
+            
+            <div class="wish-input-group">
+              <label class="wish-input-label" for="wish-message">Your Sweet Wish</label>
+              <textarea class="wish-input wish-textarea" id="wish-message" placeholder="E.g. I wish you another year of smiles and bright dreams of us..." required></textarea>
+            </div>
+
+            <button class="wish-btn" type="submit" id="wish-submit">Release My Balloon 🎈</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 10. Footer Section -->
+    <footer>
+      <div class="footer-heart">💖</div>
+      <p class="footer-text">
+        "Grow old along with me! The best is yet to be." <br />
+        Wishing you the happiest, warmest birthday. Yours forever, today and all tomorrows.
+      </p>
+    </footer>
+
+    <!-- Client-side script file tag -->
+    <script defer src="/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Romantic Birthday Website",
+  "description": "An interactive, beautifully styled romantic birthday website featuring a countdown timer, photo gallery, love timeline, background music, floating hearts, and virtual wish interactive cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
